@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - خامسة ابتدائي رياضيات - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#7048e8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color:#2b2540;font-size:18px;line-height:1.6}
+.top{background:#7048e8;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #7048e8;color:#5a35c8;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{display:block;width:100%;border:0;border-radius:18px;background:#7048e8;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+.big.alt{background:#2bb673}
+.big.off{background:#bbb}
+.bar{height:12px;background:#ddd4ff;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:12px;background:#7048e8;width:0}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:#5a35c8}
+.qt{font-size:24px;font-weight:800;margin:10px 0}
+.opt{display:block;width:100%;border:3px solid #d4c8ff;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:14px;margin:10px 0;cursor:pointer;color:#2b2540;text-align:right}
+.opt.sel{background:#e6dcff;border-color:#7048e8}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.nav{display:flex;margin-top:8px}
+.nav button{flex:1;margin:0 4px}
+.score{font-size:46px;font-weight:800;text-align:center;color:#7048e8}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:17px}
+.rv b{color:#e03131}
+.hide{display:none}
+.foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
+.wb{background:#faf7ff;border:2px solid #ddd4ff;border-radius:16px;padding:12px;margin:12px 0}.wh{display:inline-block;background:#7048e8;color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:16px;margin-bottom:8px}.wp{background:#fff;border-radius:12px;padding:10px;font-size:20px;line-height:2;margin:6px 0}.wt{margin:6px 0;font-size:16px;color:#5a35c8}.wq{font-weight:800;margin:10px 0 4px}.wa{width:100%;font-family:inherit;font-size:19px;border:2px solid #cfc3ff;border-radius:12px;padding:10px;line-height:1.8}.wmine{background:#fff;border-radius:10px;padding:8px;margin:4px 0;white-space:pre-wrap}.wmodel{background:#e8fbf1;border-radius:10px;padding:8px;margin:4px 0;font-weight:700;color:#176b46}</style>
+</head>
+<body>
+<div class="top"><h1>📝 امتحان الترم</h1><p>خامسة ابتدائي · رياضيات · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+<div id="start" class="card">
+ <h2 style="margin:0 0 6px">بنك أسئلة زي الامتحان</h2>
+ <p style="margin:0">٣٠ سؤال على الترم كله. جاوب لوحدك من غير تلميحات، وهتشوف درجتك في الآخر. تقدر تسمع كل سؤال بالصوت.</p>
+ <button class="big" id="go">ابدأ الامتحان ▶</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="exam" class="card hide">
+ <div class="meta"><span id="cnt"></span><span id="tm">٠٠:٠٠</span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <button class="big alt" id="spk">🔊 اسمع السؤال</button>
+ <div class="qt" id="qt"></div>
+ <div id="opts"></div>
+ <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
+</div>
+<div id="wr" class="card hide"><h2 style="margin:0 0 6px">✍️ الجزء الكتابي</h2><p style="margin:0 0 6px">اكتب إجاباتك بنفسك زي الامتحان بالظبط. بعد ما تخلص هتشوف الإجابة النموذجية تقارن بيها، ومعلمك أو ولي أمرك يصححلك.</p><div id="wrbody"></div><button class="big" id="wdone">سلّم الإجابات وشوف الدرجة ✅</button></div>
+<div id="res" class="card hide">
+ <div class="score" id="sc"></div>
+ <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
+ <h3>راجع إجاباتك</h3>
+ <div id="rv"></div>
+ <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="rwb" class="card hide"><h3>✍️ إجاباتك في الجزء الكتابي (قارنها بالنموذج)</h3><div id="rv2"></div></div>
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"qs": [{"id": "m5_exam_q01", "q": "في العدد 0.65 الرقم 6 يمثل:", "o": ["6 أعشار", "6 مئات", "6 آلاف"], "a": 0, "lt": "الكسور العشرية حتى جزء من الألف", "p": 3}, {"id": "m5_exam_q02", "q": "كل خانة أكبر من التي على يمينها:", "o": ["مرتين", "10 مرات", "100 مرة"], "a": 1, "lt": "تغيير القيم المكانية", "p": 7}, {"id": "m5_exam_q03", "q": "نقارن الكسور العشرية بدءاً من:", "o": ["الوسط", "اليمين", "اليسار"], "a": 2, "lt": "مقارنة الكسور العشرية", "p": 15}, {"id": "m5_exam_q04", "q": "تقريب 3.7 لأقرب عدد صحيح:", "o": ["4", "3", "7"], "a": 0, "lt": "تقريب الكسور العشرية", "p": 17}, {"id": "m5_exam_q05", "q": "نبدأ الجمع من:", "o": ["اليسار", "اليمين", "الوسط"], "a": 1, "lt": "نمذجة جمع الكسور العشرية", "p": 22}, {"id": "m5_exam_q06", "q": "نستلف عندما:", "o": ["الأرقام متساوية", "الرقم العلوي أكبر", "الرقم العلوي أصغر"], "a": 2, "lt": "نمذجة طرح الكسور العشرية", "p": 29}, {"id": "m5_exam_q07", "q": "نكتب 2 على الصورة:", "o": ["2.000", "2.01", "0.2"], "a": 0, "lt": "طرح الكسور العشرية حتى جزء من الألف", "p": 37}, {"id": "m5_exam_q08", "q": "عندما نريد الباقي نستخدم:", "o": ["الجمع", "الطرح", "التقريب"], "a": 1, "lt": "مسائل كلامية على الكسور العشرية", "p": 40}, {"id": "m5_exam_q09", "q": "العملية العكسية للجمع:", "o": ["الجمع", "الضرب", "الطرح"], "a": 2, "lt": "المتغيرات في المعادلات", "p": 47}, {"id": "m5_exam_q10", "q": "نحل المعادلة باستخدام:", "o": ["العملية العكسية", "التخمين", "الحذف"], "a": 0, "lt": "القصص والأعداد", "p": 49}, {"id": "m5_exam_q11", "q": "ع م أ هو أكبر عدد:", "o": ["من مضاعفات العددين", "يقسم العددين", "أصغر من العددين فقط"], "a": 1, "lt": "العامل المشترك الأكبر (ع م أ)", "p": 54}, {"id": "m5_exam_q12", "q": "مضاعفات العدد:", "o": ["3 فقط", "محدودة", "لا تنتهي"], "a": 2, "lt": "تحديد المضاعفات", "p": 56}, {"id": "m5_exam_q13", "q": "توزيع الأشياء إلى مجموعات متساوية يستخدم:", "o": ["العوامل", "المضاعفات", "الجمع"], "a": 0, "lt": "عوامل أم مضاعفات", "p": 62}, {"id": "m5_exam_q14", "q": "نموذج المساحة يقسم الضرب إلى:", "o": ["أجزاء أصعب", "أجزاء أسهل", "لا يقسمه"], "a": 1, "lt": "استخدام نموذج مساحة المستطيل في عملية الضرب", "p": 65}, {"id": "m5_exam_q15", "q": "عند الضرب في العشرات نضع:", "o": ["لا شيء", "واحداً", "صفراً في خانة الآحاد"], "a": 2, "lt": "الضرب في عدد مكون من رقمين باستخدام الخوارزمية المعيارية", "p": 72}, {"id": "m5_exam_q16", "q": "5 صناديق في كل منها 12 كرة:", "o": ["60", "17", "50"], "a": 0, "lt": "مسائل كلامية على الضرب", "p": 78}, {"id": "m5_exam_q17", "q": "القسمة معناها:", "o": ["جمع الأعداد", "توزيع على مجموعات متساوية", "تقريب"], "a": 1, "lt": "القسمة باستخدام نموذج مساحة المستطيل", "p": 81}, {"id": "m5_exam_q18", "q": "بعد الطرح نقوم بـ:", "o": ["الحذف", "الجمع", "إنزال الرقم التالي"], "a": 2, "lt": "استخدام خوارزمية القسمة", "p": 85}, {"id": "m5_exam_q19", "q": "للتأكد من القسمة نستخدم:", "o": ["الضرب", "الجمع", "التقريب"], "a": 0, "lt": "علاقة القسمة بالضرب", "p": 87}, {"id": "m5_exam_q20", "q": "الضرب في 100 يحرك العلامة:", "o": ["خانتين لليسار", "خانتين لليمين", "خانة لليمين"], "a": 1, "lt": "الضرب في قوى العدد عشرة", "p": 92}, {"id": "m5_exam_q21", "q": "نعد الخانات العشرية في:", "o": ["لا شيء", "العدد الصحيح", "الكسر العشري"], "a": 2, "lt": "ضرب الكسور العشرية في أعداد صحيحة", "p": 95}, {"id": "m5_exam_q22", "q": "نموذج المساحة يجزئ الضرب إلى:", "o": ["أجزاء أسهل", "أجزاء أصعب", "لا شيء"], "a": 0, "lt": "ضرب الكسور العشرية باستخدام نموذج مساحة المستطيل", "p": 99}, {"id": "m5_exam_q23", "q": "نقدر الناتج لنتأكد من:", "o": ["اسم العدد", "مكان العلامة العشرية", "لا شيء"], "a": 1, "lt": "ضرب الكسور العشرية حتى جزء من مئة", "p": 101}, {"id": "m5_exam_q24", "q": "للتحويل من كبير لصغير:", "o": ["نجمع", "نقسم", "نضرب"], "a": 2, "lt": "الكسور العشرية والنظام المتري", "p": 105}, {"id": "m5_exam_q25", "q": "2000 جم =", "o": ["2 كجم", "20 كجم", "0.2 كجم"], "a": 0, "lt": "القياس والكسور العشرية وقوى العدد عشرة", "p": 108}, {"id": "m5_exam_q26", "q": "القسمة على 100 تحرك العلامة:", "o": ["خانتين لليمين", "خانتين لليسار", "خانة لليسار"], "a": 1, "lt": "القسمة على قوى العدد عشرة", "p": 112}, {"id": "m5_exam_q27", "q": "القسمة على 10 تجعل العدد:", "o": ["كما هو", "أكبر 10 مرات", "أصغر 10 مرات"], "a": 2, "lt": "الأنماط والعلاقات في القسمة على قوى العدد عشرة", "p": 114}, {"id": "m5_exam_q28", "q": "نضرب المقسوم والمقسوم عليه في:", "o": ["نفس العدد", "أعداد مختلفة", "لا نضرب"], "a": 0, "lt": "قسمة كسر عشري على كسر عشري", "p": 118}, {"id": "m5_exam_q29", "q": "أول ما نحله:", "o": ["الجمع", "الأقواس", "الطرح"], "a": 1, "lt": "ترتيب إجراء العمليات الحسابية", "p": 121}, {"id": "m5_exam_q30", "q": "نستخدم الأقواس لنحدد:", "o": ["الاسم", "اللون", "ما يُحسب أولاً"], "a": 2, "lt": "كتابة تعبير عددي لتمثيل موقف ما", "p": 125}]};
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var au=$('au'),Q=[],ans=[],i=0,t0=0,tmr=null;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function clock(){var s=Math.floor((new Date().getTime()-t0)/1000),m=Math.floor(s/60);s=s%60;$('tm').firstChild.nodeValue=ad((m<10?'0':'')+m+':'+(s<10?'0':'')+s)}
+function start(rand){Q=rand?shuffle(DATA.qs):DATA.qs.slice();ans=[];for(var k=0;k<Q.length;k++)ans.push(null);i=0;
+ $('start').className='card hide';$('res').className='card hide';$('exam').className='card';t0=new Date().getTime();$('tm').appendChild(document.createTextNode(''));
+ if(tmr)clearInterval(tmr);tmr=setInterval(clock,1000);show()}
+function show(){au.pause();var q=Q[i];$('cnt').innerHTML='';$('cnt').appendChild(document.createTextNode('سؤال '+ad(i+1)+' من '+ad(Q.length)));
+ $('pb').style.width=Math.round((i+1)*100/Q.length)+'%';$('qt').setAttribute('dir','auto');$('qt').innerHTML='';$('qt').appendChild(document.createTextNode(q.q));
+ var o=$('opts');o.innerHTML='';
+ for(var k=0;k<q.o.length;k++){(function(k){var b=el('button','opt'+(ans[i]===k?' sel':''),q.o[k]);b.setAttribute('dir','auto');b.onclick=function(){ans[i]=k;show()};o.appendChild(b)})(k)}
+ $('prev').className='big'+(i===0?' off':'');$('next').firstChild.nodeValue=(i===Q.length-1?'إنهاء وشوف الدرجة':'التالي');
+ $('spk').firstChild.nodeValue='🔊 اسمع السؤال'}
+$('spk').onclick=function(){au.onerror=function(){$('spk').firstChild.nodeValue='الصوت لسه مش جاهز'};au.src='audio/'+Q[i].id+'.mp3';au.play()};
+$('prev').onclick=function(){if(i>0){i--;show()}};
+$('next').onclick=function(){if(i<Q.length-1){i++;show();return}
+ var un=0;for(var k=0;k<ans.length;k++)if(ans[k]===null)un++;
+ if(un>0&&!confirm('لسه في '+ad(un)+' سؤال من غير إجابة. تنهي الامتحان؟'))return;finish()};
+function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML='';
+ for(var k=0;k<Q.length;k++){var q=Q[k],ok=ans[k]===q.a;if(ok)r++;
+  var d=el('div','rv');d.setAttribute('dir','auto');d.appendChild(el('span','',ad(k+1)+') '+q.q+' '));
+  if(ok){d.appendChild(el('span','','✅'))}else{var b=el('b','','❌ الصح: '+q.o[q.a]);d.appendChild(b);d.appendChild(el('span','',' (راجع '+q.lt+'، صفحة '+ad(q.p)+')'))}
+  rv.appendChild(d)}
+ $('sc').innerHTML='';$('sc').appendChild(document.createTextNode(ad(r)+' / '+ad(Q.length)));
+ var p=r/Q.length;$('msg').innerHTML='';$('msg').appendChild(document.createTextNode(p>=0.9?'ممتاز! 🌟':p>=0.75?'جيد جداً 👏':p>=0.5?'كويس، راجع الأخطاء وجرّب تاني 💪':'محتاج مراجعة أكتر، ارجع للدروس واسمعها تاني 📖'));
+ $('exam').className='card hide';$('res').className='card'}
+$('go').onclick=function(){start(false)};
+$('again').onclick=function(){start(true)};
+
+var WR=[{"t": "ex", "title": "حل المسائل", "p": "اكتب خطوات الحل.", "qs": [["احسب: 3.25 + 1.6", "4.85"], ["احسب: 5 - 2.375", "2.625"], ["احسب: 12 × 0.5", "6"]]}, {"t": "ess", "title": "أسئلة مقالية", "p": "", "qs": [["اشرح كيف تقارن بين 0.45 و 0.5.", "أساوي عدد الخانات: 0.45 و 0.50. أقارن الأعشار: 4 أقل من 5، إذن 0.45 أصغر من 0.5."], ["اكتب ع م أ للعددين 12 و 18 مع الشرح.", "عوامل 12: 1، 2، 3، 4، 6، 12. عوامل 18: 1، 2، 3، 6، 9، 18. أكبر عامل مشترك هو 6."], ["اذكر ترتيب إجراء العمليات الحسابية.", "أولاً ما بين الأقواس، ثم الضرب والقسمة من اليسار إلى اليمين، ثم الجمع والطرح من اليسار إلى اليمين."]]}];
+var WL={ex:'استخرج من الفقرة',ess:'سؤال مقالي',comp:'موضوع تعبير',prob:'مسألة'};
+var WLE={ex:'Find in the paragraph',ess:'Short answer',comp:'Writing',prob:''};
+function wnum(n){return ad(n)}
+function buildW(){var c=$('wrbody');c.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b],box=el('div','wb');var h=el('div','wh',(B.dir==='ltr'?WLE[B.t]||B.title:B.title));box.appendChild(h);
+  if(B.p){var p=el('div','wp',B.p);p.setAttribute('dir',B.dir||'rtl');box.appendChild(p)}
+  if(B.tips){var u=el('ul','wt');for(var k=0;k<B.tips.length;k++)u.appendChild(el('li','',B.tips[k]));u.setAttribute('dir',B.dir||'rtl');box.appendChild(u)}
+  for(var k=0;k<B.qs.length;k++){n++;var l=el('div','wq',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]);l.setAttribute('dir',B.dir||'rtl');box.appendChild(l);
+   var t=document.createElement('textarea');t.className='wa';t.id='wa'+b+'_'+k;t.rows=(B.t==='comp'?8:3);t.setAttribute('dir',B.dir||'rtl');t.setAttribute('placeholder',B.dir==='ltr'?'Write your answer here':'اكتب إجابتك هنا');box.appendChild(t)}
+  c.appendChild(box)}}
+function showW(){au.pause();$('exam').className='card hide';$('wr').className='card';window.scrollTo(0,0)}
+function revW(){var rv=$('rv2');rv.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b];
+  for(var k=0;k<B.qs.length;k++){n++;var v=$('wa'+b+'_'+k).value;var d=el('div','rv');d.setAttribute('dir',B.dir||'rtl');
+   d.appendChild(el('div','',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]));
+   var m=el('div','wmine',(v.replace(/\s/g,'')?v:'(ما كتبتش إجابة)'));d.appendChild(m);
+   var a=el('div','wmodel',(B.dir==='ltr'?'Model answer: ':'الإجابة النموذجية: ')+B.qs[k][1]);d.appendChild(a);rv.appendChild(d)}}}
+var finish0=finish;
+finish=function(){if(!WSEEN){WSEEN=true;showW();return}finish0();revW()};
+var WSEEN=false;
+var start0=start;
+start=function(r){WSEEN=false;buildW();$('wr').className='card hide';start0(r)};
+$('wdone').onclick=function(){$('wr').className='card hide';finish0();revW();$('res').className='card';$('rwb').className='card'};
+</script>
+</body>
+</html>
